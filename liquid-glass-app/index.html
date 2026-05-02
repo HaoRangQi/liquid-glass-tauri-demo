@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Glass Studio</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="t-btn close" data-action="close" aria-label="close"></button>
+        <button class="t-btn min" data-action="minimize" aria-label="minimize"></button>
+        <button class="t-btn zoom" data-action="zoom" aria-label="zoom"></button>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="glass">🎨 Glass · 玻璃</button>
+        <button class="tab-btn" data-tab="window">🪟 Window · 窗口</button>
+        <button class="tab-btn" data-tab="effects">✨ Effects · 特效</button>
+      </div>
+    </div>
+
+    <main class="panel">
+      <header class="hero">
+        <h1>Liquid Glass Studio</h1>
+        <p class="subtitle">
+          <span id="status">checking…</span>
+          <span class="dot">·</span>
+          <span id="hint-runtime">macOS 26 Tahoe</span>
+        </p>
+      </header>
+
+      <!-- ===== GLASS TAB ===== -->
+      <section class="tab-pane active" data-pane="glass">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Preset · 主题预设</span>
+            <span class="card-hint">一键应用整套配置</span>
+          </div>
+          <div class="presets">
+            <button class="preset" data-preset="regular"><span class="preset-name">Regular</span><span class="preset-zh">常规</span></button>
+            <button class="preset" data-preset="sidebar"><span class="preset-name">Sidebar</span><span class="preset-zh">侧边栏</span></button>
+            <button class="preset" data-preset="hud"><span class="preset-name">HUD</span><span class="preset-zh">悬浮 HUD</span></button>
+            <button class="preset" data-preset="ocean"><span class="preset-name">Ocean</span><span class="preset-zh">深海蓝</span></button>
+            <button class="preset" data-preset="rose"><span class="preset-name">Rose</span><span class="preset-zh">玫瑰金</span></button>
+            <button class="preset" data-preset="emerald"><span class="preset-name">Emerald</span><span class="preset-zh">翡翠</span></button>
+            <button class="preset" data-preset="mono"><span class="preset-name">Mono</span><span class="preset-zh">纯黑</span></button>
+            <button class="preset" data-preset="aurora"><span class="preset-name">Aurora</span><span class="preset-zh">极光</span></button>
+            <button class="preset" data-preset="sunset"><span class="preset-name">Sunset</span><span class="preset-zh">日落</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Variant · 玻璃材质</span>
+            <span class="card-hint">24 种系统样式</span>
+          </div>
+          <select id="variant"></select>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Corner Radius · 圆角半径</span>
+            <span class="card-hint"><span id="radius-val">24</span> px</span>
+          </div>
+          <input id="radius" type="range" min="0" max="200" value="24" />
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Tint · 着色</span>
+            <span class="card-hint">点 ＋ 自定义</span>
+          </div>
+          <div class="tints">
+            <button class="tint" data-tint="" title="无" style="background:transparent;border:1px dashed rgba(255,255,255,.5)">∅</button>
+            <button class="tint" data-tint="#ffffff20" title="白" style="background:#ffffff20"></button>
+            <button class="tint" data-tint="#00aaff33" title="蓝" style="background:#00aaff33"></button>
+            <button class="tint" data-tint="#ff66cc33" title="粉" style="background:#ff66cc33"></button>
+            <button class="tint" data-tint="#22ff8833" title="绿" style="background:#22ff8833"></button>
+            <button class="tint" data-tint="#ffcc4433" title="金" style="background:#ffcc4433"></button>
+            <button class="tint" data-tint="#aa66ff33" title="紫" style="background:#aa66ff33"></button>
+            <button class="tint" data-tint="#000000aa" title="深" style="background:#000000aa"></button>
+            <label class="tint-picker" title="自定义颜色">
+              <input id="custom-color" type="color" value="#88ccff" />
+              <span>＋</span>
+            </label>
+          </div>
+          <div class="alpha-row">
+            <span>Alpha · 透明度</span>
+            <input id="custom-alpha" type="range" min="0" max="100" value="20" />
+            <span id="alpha-val">20%</span>
+          </div>
+          <div class="current-tint">
+            <span>当前色值</span>
+            <code id="tint-display">none</code>
+          </div>
+        </div>
+
+        <div class="card row-card">
+          <div>
+            <div class="card-title">Glass Effect · 玻璃效果</div>
+            <div class="card-hint">关闭后仅保留窗口透明</div>
+          </div>
+          <label class="switch">
+            <input id="toggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ===== WINDOW TAB ===== -->
+      <section class="tab-pane" data-pane="window">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Size Preset · 尺寸预设</span>
+            <span class="card-hint">快速调整</span>
+          </div>
+          <div class="size-row">
+            <button class="size-btn" data-w="380" data-h="280">S 紧凑</button>
+            <button class="size-btn active" data-w="720" data-h="540">M 标准</button>
+            <button class="size-btn" data-w="1000" data-h="700">L 宽屏</button>
+            <button class="size-btn" data-w="420" data-h="420">▢ 方形</button>
+            <button class="size-btn" data-w="280" data-h="600">▯ 长条</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Custom Size · 自定义尺寸</span>
+            <span class="card-hint"><span id="size-display">720 × 540</span></span>
+          </div>
+          <div class="dual-slider">
+            <label>Width <span id="w-val">720</span></label>
+            <input id="w-slider" type="range" min="280" max="1400" value="720" />
+            <label>Height <span id="h-val">540</span></label>
+            <input id="h-slider" type="range" min="280" max="900" value="540" />
+          </div>
+        </div>
+
+        <div class="card row-card">
+          <div>
+            <div class="card-title">Always On Top · 始终置顶</div>
+            <div class="card-hint">浮在所有应用之上</div>
+          </div>
+          <label class="switch">
+            <input id="always-top" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="card row-card">
+          <div>
+            <div class="card-title">Window Shadow · 窗口阴影</div>
+            <div class="card-hint">macOS 系统投影</div>
+          </div>
+          <label class="switch">
+            <input id="shadow-toggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="card row-card">
+          <div>
+            <div class="card-title">Click Through · 鼠标穿透</div>
+            <div class="card-hint" id="click-through-hint">开启 5 秒后自动恢复</div>
+          </div>
+          <button id="click-through" class="primary">穿透 5s</button>
+        </div>
+
+        <div class="card row-card">
+          <div>
+            <div class="card-title">Center · 居中</div>
+            <div class="card-hint">移动到屏幕中心</div>
+          </div>
+          <button id="center" class="primary">Center</button>
+        </div>
+      </section>
+
+      <!-- ===== EFFECTS TAB ===== -->
+      <section class="tab-pane" data-pane="effects">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Auto Cycle Variant · 材质轮播</span>
+            <span class="card-hint">每隔一段时间切下一个</span>
+          </div>
+          <div class="row-between">
+            <label class="switch">
+              <input id="anim-cycle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+            <div class="speed-row">
+              <span>速度</span>
+              <input id="cycle-speed" type="range" min="300" max="3000" step="100" value="1500" />
+              <span id="cycle-speed-val">1.5s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Rainbow Tint · 彩虹着色</span>
+            <span class="card-hint">HSL 色相循环（与下面两项互斥）</span>
+          </div>
+          <div class="row-between">
+            <label class="switch">
+              <input id="anim-rainbow" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+            <div class="speed-row">
+              <span>周期</span>
+              <input id="rainbow-speed" type="range" min="1000" max="10000" step="500" value="5000" />
+              <span id="rainbow-speed-val">5s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Tint Pulse · 呼吸脉冲</span>
+            <span class="card-hint">透明度正弦波动</span>
+          </div>
+          <div class="row-between">
+            <label class="switch">
+              <input id="anim-pulse" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+            <div class="speed-row">
+              <span>周期</span>
+              <input id="pulse-speed" type="range" min="500" max="5000" step="100" value="2000" />
+              <span id="pulse-speed-val">2s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Mouse Follow · 鼠标跟随</span>
+            <span class="card-hint">X 改色相，Y 改透明度</span>
+          </div>
+          <div class="row-between">
+            <label class="switch">
+              <input id="anim-mouse" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card row-card">
+          <div>
+            <div class="card-title">Random All · 随机全部</div>
+            <div class="card-hint">变体 / 圆角 / 着色</div>
+          </div>
+          <button id="random" class="primary">🎲 Random</button>
+        </div>
+
+        <div class="card row-card">
+          <div>
+            <div class="card-title">Reset · 重置</div>
+            <div class="card-hint">恢复默认参数</div>
+          </div>
+          <button id="reset" class="primary">Reset</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Export Config · 导出配置</span>
+            <button id="copy-config" class="copy-btn">Copy</button>
+          </div>
+          <pre id="export-json" class="export-block"></pre>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>面板空白处可拖动 · 双击最大化</span>
+      </footer>
+    </main>
+  </body>
+</html>
